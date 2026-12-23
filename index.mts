@@ -1,20 +1,17 @@
+/// <reference types="cypress" preserve="true" />
 import { getContainerEl, setupHooks } from "@cypress/mount-utils";
 
-let dispose: () => void;
+let root: HTMLElement | null = null;
 
-function cleanup() {
-  dispose?.();
-}
-
-interface MountingOptions {
+export interface MountingOptions {
   log?: boolean;
 }
 
 export function mount(
   html: string,
   options: MountingOptions = {}
-) {
-  const root = getContainerEl();
+): Cypress.Chainable<undefined> {
+  root = getContainerEl();
   root.innerHTML = html;
 
   return cy.wait(0, { log: false }).then(() => {
@@ -27,4 +24,9 @@ export function mount(
   });
 }
 
-setupHooks(cleanup);
+setupHooks(() => {
+  if (root) {
+    root.innerHTML = "";
+    root = null;
+  }
+});

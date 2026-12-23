@@ -1,4 +1,6 @@
-node_modules
-*.d.ts*
-index.js*
-*.js
+node_modules/
+/definition.js
+/*.d.ts
+/*.d.mts
+/index.mjs
+*.tgz

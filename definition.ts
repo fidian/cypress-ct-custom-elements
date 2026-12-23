@@ -1,3 +1,4 @@
+/// <reference types="cypress" preserve="true" />
 import { defineComponentFramework } from "cypress";
 
 /**
@@ -26,17 +27,13 @@ export default defineComponentFramework({
   /**
    * Used by Cypress to automatically detect the correct Framework Definition
    * based on the user's project.
-   * In this example, if a module matching `solidDep`
-   * is found in the user's project,
-   * Solid.js will automatically be selected when configuring Component Testing.
+   * Custom elements do not need a library, so there is nothing to look for.
+   * Installing this package is enough.
    */
   detectors: [],
 
   /**
-   * Optionally, some conditional logic, based on whether
-   * the user selected Vite or webpack.
+   * Additional packages the user must install.
    */
-  dependencies: (bundler) => {
-    return [];
-  },
+  dependencies: () => [],
 });

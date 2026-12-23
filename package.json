@@ -1,6 +1,6 @@
 {
     "name": "cypress-ct-custom-elements",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Framework definition for testing custom elements (web components) in Cypress component testing",
     "keywords": [
         "cypress",
@@ -13,36 +13,43 @@
     ],
     "repository": {
         "type": "git",
-        "url": "git://github.com/fidian/cypress-ct-custom-elements.git"
+        "url": "git+https://github.com/fidian/cypress-ct-custom-elements.git"
     },
-    "homepage": "https://github.com/fidian/cypress-ct-custom-elements",
+    "homepage": "https://github.com/fidian/cypress-ct-custom-elements#readme",
     "author": "Tyler Akins <fidian@rumkin.com>",
     "license": "MIT",
     "bugs": {
         "url": "https://github.com/fidian/cypress-ct-custom-elements/issues"
     },
     "exports": {
-        "node": "./definition.js",
-        "default": "./index.mjs"
+        ".": {
+            "types": "./index.d.mts",
+            "node": "./definition.js",
+            "default": "./index.mjs"
+        },
+        "./package.json": "./package.json"
     },
     "scripts": {
-        "build": "npm run build:definition && npm run build:mount",
-        "build:mount": "tsc --project tsconfig.mount.json",
-        "build:definition": "tsc --project tsconfig.definition.json"
+        "build": "tsc",
+        "prepare": "npm run build",
+        "test": "node test/run.mjs"
     },
-    "types": "*.d.ts",
+    "types": "./index.d.mts",
     "files": [
-        "package.json",
         "definition.js",
-        "index.mjs",
         "definition.d.ts",
-        "index.d.ts"
+        "index.mjs",
+        "index.d.mts"
     ],
     "devDependencies": {
-        "cypress": "^12.7.0",
-        "typescript": "^4.9.5"
+        "cypress": "^16.7.0",
+        "typescript": "^7.1.2",
+        "vite": "^8.4.5"
     },
     "dependencies": {
-        "@cypress/mount-utils": "^4.0.0"
+        "@cypress/mount-utils": "^4.0.0 || ^5.0.0"
+    },
+    "peerDependencies": {
+        "cypress": ">=12.7.0"
     }
 }

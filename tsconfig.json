@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "declaration": true,
+    "lib": ["DOM", "ES2022"],
+    "strict": true,
+    "types": ["cypress"],
+    "skipLibCheck": true
+  },
+  "files": ["definition.ts", "index.mts"]
+}
